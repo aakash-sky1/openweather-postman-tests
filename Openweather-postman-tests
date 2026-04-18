@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "OpenWeather API Tests",
+    "_postman_id": "12345678-abcd-efgh-ijkl-1234567890ab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Validate Coordinates",
+      "request": {
+        "method": "GET",
+        "url": "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Validate lat and lon', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.coord.lat).to.eql(51.51);",
+              "    pm.expect(data.coord.lon).to.eql(-0.13);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validate City Name",
+      "request": {
+        "method": "GET",
+        "url": "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22"
+      }
+    },
+    {
+      "name": "Validate Weather Object",
+      "request": {
+        "method": "GET",
+        "url": "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22"
+      }
+    },
+    {
+      "name": "Validate Response Time",
+      "request": {
+        "method": "GET",
+        "url": "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22"
+      }
+    }
+  ]
+}
